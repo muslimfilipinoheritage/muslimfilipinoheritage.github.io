@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://asharytamano.github.io/muslim-filipino-heritage/sitemap.xml

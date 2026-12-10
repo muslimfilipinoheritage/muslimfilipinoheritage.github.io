@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Contact Muslim Filipino Heritage about research, corrections, contributions, and heritage documentation."><title>Contact | Muslim Filipino Heritage</title><link rel="stylesheet" href="style.css"></head>
+<body><a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><strong>MUSLIM FILIPINO HERITAGE</strong><span>PEOPLE. HISTORY. CULTURE. LEGACIES.</span></a><nav class="nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About</a><a href="editorial-policy.html">Editorial Policy</a><a href="submission-guidelines.html">Submissions</a><a href="contact.html" aria-current="page">Contact</a></nav></div></header>
+<main id="main"><section class="hero"><div class="container" style="padding-top:0;padding-bottom:0"><div class="eyebrow">Get in touch</div><h1>Contact MFH</h1><p>Questions, corrections, research leads, and contributions help strengthen our shared record of heritage.</p></div></section>
+<section class="container narrow"><p class="lead">Muslim Filipino Heritage welcomes thoughtful inquiries and evidence-supported contributions relating to Muslim Filipino history, culture, personalities, and heritage.</p>
+<div class="callout"><strong>Send an inquiry to MFH</strong><br>Use the form below for thoughtful inquiries, corrections, research leads, and evidence-supported contributions. Please do not include passwords, financial details, government identification numbers, or sensitive personal information.</div>
+<h2>Contact form</h2>
+<form id="mfh-contact-form" class="contact-form" action="https://formspree.io/f/maeozlkg" method="POST">
+  <input type="hidden" name="_subject" value="New inquiry from the Muslim Filipino Heritage website">
+  <div class="form-trap" aria-hidden="true"><label>Leave this field empty<input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label></div>
+  <div class="form-grid">
+    <div class="form-field"><label for="mfh-name">Full name <span aria-hidden="true">*</span></label><input id="mfh-name" name="name" type="text" autocomplete="name" maxlength="120" required></div>
+    <div class="form-field"><label for="mfh-email">Email address <span aria-hidden="true">*</span></label><input id="mfh-email" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+    <div class="form-field form-field-full"><label for="mfh-topic">Inquiry category <span aria-hidden="true">*</span></label><select id="mfh-topic" name="inquiry_type" required><option value="">Select a category</option><option>General inquiry</option><option>Proposed biographical profile or historical feature</option><option>Correction or additional documentation</option><option>Photographs, documents, or archival materials</option><option>Research question or source recommendation</option><option>Copyright, attribution, privacy, or permissions</option><option>Educational or cultural collaboration</option><option>Other</option></select></div>
+    <div class="form-field form-field-full"><label for="mfh-subject">Subject <span aria-hidden="true">*</span></label><input id="mfh-subject" name="subject" type="text" maxlength="180" required></div>
+    <div class="form-field form-field-full"><label for="mfh-message">Message <span aria-hidden="true">*</span></label><textarea id="mfh-message" name="message" rows="7" maxlength="10000" required></textarea></div>
+  </div>
+  <div class="privacy-consent"><label><input type="checkbox" name="privacy_consent" value="I have read the MFH Privacy Policy and agree to the handling of the information I submit for the purpose of responding to my inquiry." required><span>I have read the <a href="privacy-policy.html">MFH Privacy Policy</a> and agree to the handling of the information I submit for the purpose of responding to my inquiry. <strong>*</strong></span></label></div>
+  <button class="button form-submit" type="submit">Send inquiry</button>
+  <p id="mfh-form-status" class="form-status" role="status" aria-live="polite"></p>
+  <p class="small">Required fields are marked *. Do not use this form to send confidential records or sensitive personal information. For substantial submissions, please first review our <a href="submission-guidelines.html">Submission Guidelines</a>.</p>
+</form>
+<h2>What you may contact us about</h2><ul><li>Corrections or additional documentation for published articles;</li><li>Proposed biographical profiles and historical features;</li><li>Photographs, documents, and archival materials;</li><li>Research questions and relevant source recommendations;</li><li>Copyright, attribution, privacy, or permission concerns; and</li><li>Potential educational or cultural collaborations.</li></ul>
+<h2>For submissions</h2><p>Please review the <a href="submission-guidelines.html">Submission Guidelines</a> before preparing materials. MFH may request supporting references, provenance details, or written permissions before considering a contribution for publication.</p>
+<h2>For corrections</h2><p>Please identify the exact page and passage, explain what you believe is inaccurate or incomplete, and provide supporting sources where possible. See our <a href="editorial-policy.html">Editorial Policy</a> for how corrections are assessed.</p>
+<h2>Protect your information</h2><p>Until an official contact channel is published, do not send confidential documents, passwords, financial information, government identification numbers, or sensitive personal information through public comments or unrelated channels. Please read our <a href="privacy-policy.html">Privacy Policy</a> before providing personal information.</p>
+<p class="small">Form submissions are processed by Formspree and forwarded to the MFH form recipient configured in its account. Please consult Formspree's privacy information as well as the <a href="privacy-policy.html">MFH Privacy Policy</a>.</p>
+</section></main>
+<script>
+(function () {
+  const form = document.getElementById('mfh-contact-form');
+  const status = document.getElementById('mfh-form-status');
+  if (!form || !status) return;
+  form.addEventListener('submit', async function (event) {
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const submit = form.querySelector('button[type="submit"]');
+    const original = submit.textContent;
+    submit.disabled = true;
+    submit.textContent = 'Sending...';
+    status.textContent = '';
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        body: new FormData(form),
+        headers: { 'Accept': 'application/json' }
+      });
+      if (response.ok) {
+        form.reset();
+        status.textContent = 'Thank you. Your inquiry has been submitted successfully.';
+        status.className = 'form-status is-success';
+      } else {
+        let message = 'We could not submit your inquiry. Please try again in a moment.';
+        try {
+          const result = await response.json();
+          if (result && result.errors && result.errors.length) message = result.errors.map(item => item.message).join(' ');
+        } catch (_) {}
+        status.textContent = message;
+        status.className = 'form-status is-error';
+      }
+    } catch (_) {
+      status.textContent = 'A connection error occurred. Please check your internet connection and try again.';
+      status.className = 'form-status is-error';
+    } finally {
+      submit.disabled = false;
+      submit.textContent = original;
+    }
+  });
+})();
+</script>
+<footer class="site-footer"><div class="footer-inner"><div><div class="footer-title">Muslim Filipino Heritage</div><div>People. History. Culture. Legacies.</div></div><div class="footer-links"><a href="about.html">About</a><a href="privacy-policy.html">Privacy</a><a href="disclaimer.html">Disclaimer</a><a href="editorial-policy.html">Editorial Policy</a><a href="submission-guidelines.html">Submissions</a></div><div class="copyright">© 2026 Muslim Filipino Heritage.</div></div></footer></body></html>
